@@ -57,9 +57,6 @@ export function ProductCatalog({ onCheckout }) {
           )}
           <h2 className="mt-1 line-clamp-1 text-sm">{item.title}</h2>
           <p className="mt-1 text-lg font-semibold text-gray-900">{formatGbp(item.price_pence)}</p>
-          <p className="text-xs text-gray-500">
-            {item.stock > 100 ? '100+' : item.stock} in stock
-          </p>
           <button
             type="button"
             onClick={() => onCheckout?.(item)}

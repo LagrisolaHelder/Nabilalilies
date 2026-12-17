@@ -1,4 +1,3 @@
-cat << 'EOF' > /Users/helderrebarros/Nabilalilies/get-token.mjs
 import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -60,5 +59,3 @@ if (data.refresh_token) {
 
 fs.writeFileSync('.env', envContent);
 console.log('Success! Saved ALIEXPRESS_ACCESS_TOKEN and ALIEXPRESS_REFRESH_TOKEN to .env');
-EOF
-node get-token.mjs

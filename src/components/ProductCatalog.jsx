@@ -47,7 +47,7 @@ export function ProductCatalog({ onCheckout }) {
   return (
     <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-10 py-8 sm:grid-cols-3 sm:px-12 lg:grid-cols-4 lg:px-16">
       {products.map((item) => (
-        <article key={item.id} className="overflow-hidden rounded border border-gray-300 bg-white px-6 py-3 shadow-sm">
+        <article key={item.id} className="overflow-hidden rounded bg-white px-6 py-3 shadow-sm">
           {item.image_url && (
             <img
               src={item.image_url}

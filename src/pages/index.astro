@@ -1,18 +1,143 @@
 ---
+ 
+import crypto from 'node:crypto';
 
+export const prerender = false; // Run on server (Vercel SSR) so it uses live env vars
+
+const APP_KEY = import.meta.env.ALIEXPRESS_APP_KEY;
+const APP_SECRET = import.meta.env.ALIEXPRESS_APP_SECRET;
+const ACCESS_TOKEN = import.meta.env.ALIEXPRESS_ACCESS_TOKEN;
+
+// Replace with any real lily product ID from an AliExpress URL
+const PRODUCT_ID = '1005001234567890';
+
+function signRequest(params: Record<string, string>, secret: string) {
+  const sortedKeys = Object.keys(params).sort();
+  const baseString = sortedKeys.map((k) => `${k}${params[k]}`).join('');
+  return crypto
+    .createHmac('sha256', secret)
+    .update(baseString)
+    .digest('hex')
+    .toUpperCase();
+}
+
+let product: {
+  title: string;
+  image: string;
+  price: string;
+  currency: string;
+  productId: string;
+} | null = null;
+let errorMsg: string | null = null;
+
+if (!APP_KEY || !APP_SECRET || !ACCESS_TOKEN) {
+  errorMsg = 'Missing AliExpress environment variables (ALIEXPRESS_APP_KEY, ALIEXPRESS_APP_SECRET, or ALIEXPRESS_ACCESS_TOKEN).';
+} else {
+  try {
+    const params: Record<string, string> = {
+      method: 'aliexpress.ds.product.get',
+      app_key: APP_KEY,
+      sign_method: 'sha256',
+      timestamp: Date.now().toString(),
+      access_token: ACCESS_TOKEN,
+      product_id: PRODUCT_ID,
+      ship_to_country: 'GB',
+      target_currency: 'GBP',
+      target_language: 'EN',
+    };
+
+    params.sign = signRequest(params, APP_SECRET);
+
+    const url =
+      'https://api-sg.aliexpress.com/sync?' +
+      new URLSearchParams(params).toString();
+
+    const res = await fetch(url);
+    const data = await res.json();
+
+    const result =
+      data?.aliexpress_ds_product_get_response?.result;
+
+    if (!result) {
+      errorMsg =
+        data?.error_response?.msg ||
+        'No product data returned. Check your access token or product ID.';
+    } else {
+      const baseInfo = result.ae_item_base_info_dto;
+      const imagesRaw: string =
+        result.ae_multimedia_info_dto?.image_urls || '';
+      const firstImage = imagesRaw.split(';')[0] || '';
+      const firstSku = result.ae_item_sku_info_dtos?.ae_item_sku_info_d_t_o?.[0];
+
+      product = {
+        title: baseInfo?.subject || 'Untitled Product',
+        image: firstImage,
+        price: firstSku?.offer_sale_price || firstSku?.sku_price || '0.00',
+        currency: firstSku?.currency_code || 'GBP',
+        productId: String(baseInfo?.product_id || PRODUCT_ID),
+      };
+    }
+  } catch (err) {
+    errorMsg = err instanceof Error ? err.message : 'Failed to fetch from AliExpress API.';
+  }
+}
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Nabilalilies</title>
-	</head>
-	<body>
-		<h1>Nabilalilies</h1>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NabilaLilie's — API Test</title>
+  </head>
+  <body class="min-h-screen bg-zinc-950 text-white flex items-center justify-center p-6">
+    <main class="w-full max-w-sm">
+      <div class="mb-6 text-center">
+        <h1 class="text-xl font-semibold tracking-tight">NabilaLilie's</h1>
+        <p class="text-xs text-zinc-400 mt-1">AliExpress API Test Card</p>
+      </div>
+
+      {errorMsg ? (
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 text-sm text-zinc-300">
+          <p class="font-medium text-white mb-1">API Error</p>
+          <p class="text-zinc-400 break-words">{errorMsg}</p>
+        </div>
+      ) : product ? (
+        <div class="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-lg">
+          {product.image && (
+            <div class="aspect-square w-full overflow-hidden bg-zinc-800">
+              <img
+                src={product.image}
+                alt={product.title}
+                class="h-full w-full object-cover"
+              />
+            </div>
+          )}
+
+          <div class="p-5">
+            <p class="text-xs text-zinc-400 mb-1">ID: {product.productId}</p>
+            <h2 class="text-base font-medium leading-snug text-white line-clamp-2">
+              {product.title}
+            </h2>
+
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-lg font-semibold text-white">
+                {product.currency === 'GBP' ? '£' : `${product.currency} `}
+                {product.price}
+              </span>
+
+              <a
+                href={`https://www.aliexpress.com/item/${product.productId}.html`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full bg-white px-4 py-2 text-xs font-medium text-zinc-950 transition hover:bg-zinc-200"
+              >
+                View Item
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </main>
+  </body>
 </html>
- 

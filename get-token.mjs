@@ -1,6 +1,11 @@
-import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+
+try {
+  process.loadEnvFile('.env');
+} catch {
+  // .env is optional if variables are already set in the environment
+}
 
 const APP_KEY = process.env.ALIEXPRESS_APP_KEY;
 const APP_SECRET = process.env.ALIEXPRESS_APP_SECRET;

@@ -1,77 +1,43 @@
-# NabilaLilie's
+# Astro Starter Kit: Minimal
 
-A lean, boutique lily-themed e-commerce dropshipping storefront built with **Astro**, **Tailwind CSS**, **Supabase**, and **Stripe**, fulfilled via the **AliExpress Drop Shipping API**.
+```sh
+npm create astro@latest -- --template minimal
+```
 
----
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-## Overview
+## 🚀 Project Structure
 
-- **Brand:** NabilaLilie's (handles/domains: `nabilalilies`)
-- **Niche:** Non-electronic, lightweight, unbranded lily-themed accessories and decor (keychains, claw clips, crochet/faux stems, minimalist art prints)
-- **Fulfillment Model:** 1 curated bundle on the storefront maps to 4 separate AliExpress items in Supabase, automatically placed after Stripe checkout confirmation.
-- **Starting Budget:** £500 lean launch budget
+Inside of your Astro project, you'll see the following folders and files:
 
----
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
 
-## Tech Stack
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
 
-- **Frontend:** Astro + Tailwind CSS
-- **Icons:** Lucide Icons
-- **Database & Auth:** Supabase (PostgreSQL)
-- **Payments:** Stripe Checkout + Webhooks
-- **Fulfillment:** AliExpress Drop Shipping API (`AppKey: 566838`)
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
 
----
+Any static assets, like images, can be placed in the `public/` directory.
 
-## Wireframe & Design Specifications
+## 🧞 Commands
 
-The interactive wireframe mockup (`nabilalilies_wireframe.html`) includes both Desktop and Mobile layouts with toggleable pixel dimension overlays.
+All commands are run from the root of the project, from a terminal:
 
-### Viewport Dimensions
-- **Desktop:** `1440px` wide (centered max-width container)
-- **Mobile:** `390px` wide (single-column responsive stack)
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-### Key Sections
-1. **Header / Navbar** — Script logo (`Nabilalilie's`), minimalist navigation links, Lucide icons (`ShoppingBag`, `Search`, `Menu`)
-2. **Hero Section** — Featured lily photography, brand tagline, primary CTA to the 4-piece bundle
-3. **Hero Bundle Showcase** — *The NabilaLilie's Lily Keepsake Bundle (4 Pieces)* priced at £19.99–£24.99
-4. **Individual Products Grid** — Lily hair clip, lily-of-the-valley keychain, crochet/faux lily stem, minimalist lily print/bookmark
-5. **Shipping & FAQ Notice** — Transparent note that bundle items from different suppliers may arrive in separate parcels
-6. **Footer** — Brand links, policies, and support contact
+## 👀 Want to learn more?
 
----
-
-## Supabase Schema (1-to-4 Bundle Mapping)
-
-```sql
-create table products (
-  id uuid primary key default gen_random_uuid(),
-  name text not null,
-  price_gbp numeric not null,
-  is_bundle boolean default false
-);
-
-create table bundle_items (
-  id uuid primary key default gen_random_uuid(),
-  bundle_id uuid references products(id) on delete cascade,
-  aliexpress_product_id text not null,
-  aliexpress_sku_attr text,
-  quantity integer default 1
-);
-
-create table orders (
-  id uuid primary key default gen_random_uuid(),
-  stripe_session_id text unique not null,
-  customer_email text not null,
-  shipping_address jsonb not null,
-  status text default 'paid'
-);
-
-create table order_fulfillments (
-  id uuid primary key default gen_random_uuid(),
-  order_id uuid references orders(id) on delete cascade,
-  aliexpress_product_id text not null,
-  aliexpress_order_id text,
-  tracking_number text,
-  status text default 'pending'
-);
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

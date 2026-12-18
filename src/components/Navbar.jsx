@@ -18,7 +18,9 @@ export default function Navbar() {
 				className="relative mx-auto box-border flex min-h-[68px] max-w-[1200px] items-center justify-between gap-6 px-4 md:min-h-[76px] md:px-6"
 				aria-label="Main navigation"
 			>
-			
+				<a className="block" href="/" aria-label="Home">
+					<span id="logo" className="text-2xl font-bold text-[#222]">Nabilalilie's</span>
+				</a>
 
 				<div
 					className={`${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col items-start gap-5 border-b border-[#eaeaea] bg-white px-6 py-5 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:p-0`}
@@ -34,9 +36,7 @@ export default function Navbar() {
 						</a>
 					))}
 				</div>
-	<a className="block" href="/" aria-label="Home">
-					<span id="logo" className="text-2xl font-bold text-[#222]">Nabilalilie's</span>
-				</a>
+
 				<div className="flex items-center gap-4">
 					<button
 						className="inline-flex items-center justify-center border-0 bg-transparent p-[5px] text-[#222] cursor-pointer"

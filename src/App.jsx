@@ -2,6 +2,9 @@ import './global.css';
 import { ProductCatalog } from './components/ProductCatalog';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Footer from './components/Footer';
+import { BestSelling } from './components/BestSelling';
+
 
 export default function App() {
   const handleCheckout = (item) => {
@@ -12,7 +15,9 @@ export default function App() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
+      <BestSelling />
       <ProductCatalog onCheckout={handleCheckout} />
+      <Footer />
     </main>
   );
 }

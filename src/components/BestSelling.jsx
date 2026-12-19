@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { ShoppingBag } from 'lucide-react';
 import { supabase } from '../lib/supabase';
  
 
@@ -16,7 +15,7 @@ const formatGbp = (pence) =>
     currency: 'GBP',
   }).format((Number(pence) || 0) / 100);
 
-export function BestSelling({ onCheckout, onCheckoutBundle }) {
+export function BestSelling({ onCheckout }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -63,26 +62,14 @@ export function BestSelling({ onCheckout, onCheckoutBundle }) {
     }
   };
 
-  const handleBundleBuy = async () => {
-    if (!onCheckoutBundle || items.length < 3) return;
-    setBusyKey('bundle');
-    try {
-      await onCheckoutBundle(items.map((item) => item.id));
-    } finally {
-      setBusyKey(null);
-    }
-  };
-
   if (loading) return <p className="p-6">Loading best sellers...</p>;
   if (error) return <p className="p-6 text-red-500">Could not load best sellers: {error}</p>;
   if (items.length === 0) return null;
 
-  const combinedPence = items.reduce((sum, item) => sum + (Number(item.price_pence) || 0), 0);
-  const allThreeAvailable = items.length === 3;
-
   return (
     <section
-      className="mx-auto min-h-screen max-w-5xl px-4 py-8 sm:px-6 sm:py-10"
+      id="best-selling"
+      className="mx-auto min-h-[25vh] max-w-5xl bg-white px-4 py-8 text-black sm:px-6 sm:py-10"
       style={{ animation: 'bestSellingFadeIn 0.4s ease-out both' }}
     >
       <style>{`
@@ -90,53 +77,57 @@ export function BestSelling({ onCheckout, onCheckoutBundle }) {
           from { opacity: 0; }
           to { opacity: 1; }
         }
+      #best-selling, #best-selling * {
+        border-radius: 0 !important;
+      }
+      #best-selling .best-sellers-track {
+        scrollbar-width: none;
+      }
+      #best-selling .best-sellers-track::-webkit-scrollbar {
+        display: none;
+      }
       `}</style>
-      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[10px] font-medium uppercase tracking-widest opacity-60">
-            Featured Trio
-          </p>
-          <h2 className="mt-1 text-lg font-semibold">Best Selling</h2>
-        </div>
-
-        {allThreeAvailable && (
-          <button
-            type="button"
-            disabled={busyKey === 'bundle'}
-            onClick={handleBundleBuy}
-            className="flex cursor-pointer items-center justify-center gap-2 bg-black px-4 py-2 text-xs font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            {busyKey === 'bundle'
-              ? 'Redirecting...'
-              : `Buy All 3 Together (${formatGbp(combinedPence)})`}
-          </button>
-        )}
+      <div className="mb-4">
+        <p className="text-[10px] font-medium uppercase tracking-widest opacity-60">
+          Featured Trio
+        </p>
+        <h2 className="mt-1 text-lg font-semibold">Best Selling</h2>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+      <div
+        className="best-sellers-track -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain px-4 pb-2 scroll-smooth sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0"
+        dir="rtl"
+      >
         {items.map((item) => {
           const isBusy = busyKey === item.id;
           return (
-            <article key={item.id} className="flex cursor-pointer flex-col gap-2 p-2 shadow-md sm:gap-3 sm:p-4">
+            <article
+              key={item.id}
+              dir="ltr"
+              className="card card-compact w-[calc(50%-0.25rem)] min-w-[calc(50%-0.25rem)] shrink-0 snap-start cursor-pointer bg-gray-50 shadow-md sm:w-auto sm:min-w-0"
+            >
               {item.image_url && (
-                <img
-                  src={item.image_url}
-                  alt={item.title}
-                  className="aspect-square w-full object-contain"
-                />
+                <figure>
+                  <img
+                    src={item.image_url}
+                    alt={item.title}
+                    className="aspect-square w-full object-contain"
+                  />
+                </figure>
               )}
-              <h3 className="line-clamp-2 text-xs font-medium">{item.title}</h3>
-              <p className="text-sm font-semibold">{formatGbp(item.price_pence)}</p>
+              <div className="card-body gap-2">
+                <h3 className="card-title line-clamp-2 text-xs font-medium">{item.title}</h3>
+                <p className="text-sm font-semibold">{formatGbp(item.price_pence)}</p>
 
-              <button
-                type="button"
-                disabled={isBusy}
-                onClick={() => handleSingleBuy(item)}
-                className="mt-auto w-full cursor-pointer border border-black px-3 py-2 text-xs font-medium hover:bg-black hover:text-white disabled:opacity-50"
-              >
-                {isBusy ? 'Redirecting...' : 'Buy Now'}
-              </button>
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() => handleSingleBuy(item)}
+                  className="btn btn-sm mt-auto w-full border-black bg-black text-white hover:bg-white hover:text-black disabled:opacity-50"
+                >
+                  {isBusy ? 'Redirecting...' : 'Buy Now'}
+                </button>
+              </div>
             </article>
           );
         })}

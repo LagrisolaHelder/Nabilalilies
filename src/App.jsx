@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import Footer from './components/Footer';
 import { BestSelling } from './components/BestSelling';
 import Promo from './components/Promo';
+import Category from './components/Category';
 
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
       <Hero />
       <Promo />
       <BestSelling />
+      <Category />
       
       <Footer />
     </main>

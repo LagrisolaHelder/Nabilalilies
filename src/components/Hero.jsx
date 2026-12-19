@@ -1,17 +1,39 @@
 export default function Hero() {
   return (
-    <section
-      style={{
-        minHeight: "640px",
-        height: "100vh",
-        display: "flex",
-        alignItems: "center",
-        padding: "0 8vw",
-        background: "#fff",
-        color: "#17130f",
-      }}
-    >
-      <div style={{ maxWidth: "620px" }}>
+    <>
+      <style>{`
+        @keyframes heroFadeIn {
+          from { opacity: 0; transform: translateX(-16px); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+        .hero-content {
+          animation: heroFadeIn 700ms ease-out both;
+        }
+        .hero-cta {
+          transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+        }
+        .hero-cta:hover {
+          background-color: #d7aeb7 !important;
+          color: #17130f !important;
+          transform: translateY(-3px);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-content { animation: none; }
+          .hero-cta { transition: none; }
+        }
+      `}</style>
+      <section
+        style={{
+          minHeight: "640px",
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          padding: "0 8vw",
+          background: "#fff",
+          color: "#17130f",
+        }}
+      >
+      <div className="hero-content" style={{ maxWidth: "620px" }}>
         <p
           style={{
             margin: "0 0 18px",
@@ -34,6 +56,7 @@ export default function Hero() {
           Lilies for every moment
         </h1>
         <a
+          className="hero-cta"
           href="#shop"
           style={{
             display: "inline-flex",
@@ -53,6 +76,7 @@ export default function Hero() {
           Shop All
         </a>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

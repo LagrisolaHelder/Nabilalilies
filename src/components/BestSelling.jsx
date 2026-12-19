@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ShoppingBag } from 'lucide-react';
 import { supabase } from '../lib/supabase';
  
 
@@ -80,13 +81,22 @@ export function BestSelling({ onCheckout, onCheckoutBundle }) {
   const allThreeAvailable = items.length === 3;
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-10">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <section
+      className="mx-auto min-h-screen max-w-5xl px-4 py-8 sm:px-6 sm:py-10"
+      style={{ animation: 'bestSellingFadeIn 0.4s ease-out both' }}
+    >
+      <style>{`
+        @keyframes bestSellingFadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+      `}</style>
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-medium uppercase tracking-widest opacity-60">
+          <p className="text-[10px] font-medium uppercase tracking-widest opacity-60">
             Featured Trio
           </p>
-          <h2 className="mt-1 text-2xl font-semibold">Best Selling</h2>
+          <h2 className="mt-1 text-lg font-semibold">Best Selling</h2>
         </div>
 
         {allThreeAvailable && (
@@ -94,8 +104,9 @@ export function BestSelling({ onCheckout, onCheckoutBundle }) {
             type="button"
             disabled={busyKey === 'bundle'}
             onClick={handleBundleBuy}
-            className="rounded bg-black px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+            className="flex cursor-pointer items-center justify-center gap-2 bg-black px-4 py-2 text-xs font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             {busyKey === 'bundle'
               ? 'Redirecting...'
               : `Buy All 3 Together (${formatGbp(combinedPence)})`}
@@ -103,26 +114,26 @@ export function BestSelling({ onCheckout, onCheckoutBundle }) {
         )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {items.map((item) => {
           const isBusy = busyKey === item.id;
           return (
-            <article key={item.id} className="flex cursor-pointer flex-col rounded-lg p-3 shadow-md">
+            <article key={item.id} className="flex cursor-pointer flex-col gap-2 p-2 shadow-md sm:gap-3 sm:p-4">
               {item.image_url && (
                 <img
                   src={item.image_url}
                   alt={item.title}
-                  className="aspect-square w-full rounded object-contain"
+                  className="aspect-square w-full object-contain"
                 />
               )}
-              <h3 className="mt-2 line-clamp-2 text-sm font-medium">{item.title}</h3>
-              <p className="mt-1 font-semibold">{formatGbp(item.price_pence)}</p>
+              <h3 className="line-clamp-2 text-xs font-medium">{item.title}</h3>
+              <p className="text-sm font-semibold">{formatGbp(item.price_pence)}</p>
 
               <button
                 type="button"
                 disabled={isBusy}
                 onClick={() => handleSingleBuy(item)}
-                className="mt-auto w-full cursor-pointer rounded border border-black px-4 py-2 text-sm font-medium hover:bg-black hover:text-white disabled:opacity-50"
+                className="mt-auto w-full cursor-pointer border border-black px-3 py-2 text-xs font-medium hover:bg-black hover:text-white disabled:opacity-50"
               >
                 {isBusy ? 'Redirecting...' : 'Buy Now'}
               </button>

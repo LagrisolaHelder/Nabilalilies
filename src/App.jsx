@@ -16,7 +16,7 @@ export default function App() {
       <Navbar />
       <Hero />
       <BestSelling />
-      <ProductCatalog onCheckout={handleCheckout} />
+      
       <Footer />
     </main>
   );

@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Footer from './components/Footer';
 import { BestSelling } from './components/BestSelling';
+import Promo from './components/Promo';
 
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
+      <Promo />
       <BestSelling />
       
       <Footer />

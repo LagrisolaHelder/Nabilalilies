@@ -1,6 +1,6 @@
+import heroImage from "../assets/hero.png";
+
 export default function Hero() {
-  const heroImage = "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=2000&q=85";
-  const heroImageTwo = "https://images.unsplash.com/photo-1508704019882-f9cf40e475b4?auto=format&fit=crop&w=2000&q=85";
 
   return (
     <>
@@ -8,14 +8,6 @@ export default function Hero() {
         @keyframes heroFadeIn {
           from { opacity: 0; transform: translateX(-16px); }
           to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes heroImageOne {
-          0%, 45% { opacity: 1; }
-          55%, 100% { opacity: 0; }
-        }
-        @keyframes heroImageTwo {
-          0%, 45% { opacity: 0; }
-          55%, 100% { opacity: 1; }
         }
         .hero-content {
           position: relative;
@@ -29,12 +21,6 @@ export default function Hero() {
           background-size: cover;
           background-repeat: no-repeat;
         }
-        .hero-slide-one {
-          animation: heroImageOne 10s ease-in-out infinite;
-        }
-        .hero-slide-two {
-          animation: heroImageTwo 10s ease-in-out infinite;
-        }
         .hero-cta {
           transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
         }
@@ -46,15 +32,14 @@ export default function Hero() {
         @media (prefers-reduced-motion: reduce) {
           .hero-content { animation: none; }
           .hero-slide { animation: none; }
-          .hero-slide-two { display: none; }
           .hero-cta { transition: none; }
         }
       `}</style>
       <section
         style={{
           position: "relative",
-          minHeight: "640px",
-          height: "100vh",
+          minHeight: "480px",
+          height: "90vh",
           display: "flex",
           alignItems: "center",
           padding: "0 8vw",
@@ -64,14 +49,9 @@ export default function Hero() {
         }}
       >
         <div
-          className="hero-slide hero-slide-one"
+          className="hero-slide"
           aria-hidden="true"
-          style={{ backgroundImage: `linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)), url("${heroImage}")` }}
-        />
-        <div
-          className="hero-slide hero-slide-two"
-          aria-hidden="true"
-          style={{ backgroundImage: `linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)), url("${heroImageTwo}")` }}
+          style={{ backgroundImage: `url("${heroImage}")` }}
         />
         <div
           className="hero-content"

@@ -6,6 +6,8 @@ import Footer from './components/Footer';
 import { BestSelling } from './components/BestSelling';
 import Promo from './components/Promo';
 import Category from './components/Category';
+import Reviews from './components/Reviews';
+import ShopNow from './components/ShopNow';
 
 
 export default function App() {
@@ -20,7 +22,8 @@ export default function App() {
       <Promo />
       <BestSelling />
       <Category />
-      
+      <ShopNow />
+      <Reviews />
       <Footer />
     </main>
   );

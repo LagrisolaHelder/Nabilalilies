@@ -1,66 +1,64 @@
+import { ArrowRight } from 'lucide-react';
+
 const categories = [
   {
-    title: "Bouquets",
-    eyebrow: "",
+    title: 'Bouquets',
+    href: '/shop/bouquets',
     image:
-      "https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=1200&q=85",
+      'https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=900&q=80',
   },
   {
-    title: "Accessories",
-    eyebrow: "",
+    title: 'Accessories',
+    href: '/shop/accessories',
     image:
-      "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85",
+      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    title: 'Hair Clips',
+    href: '/shop/hair-clips',
+    image:
+      'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    title: 'Keychains',
+    href: '/shop/keychains',
+    image:
+      'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=900&q=80',
   },
 ];
 
 export default function Category() {
   return (
-    <section className="w-full bg-white px-4 py-14 text-neutral-900 sm:px-6 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-8 text-left sm:mb-10">
-          <p className="mb-2 text-[10px] font-medium uppercase tracking-widest text-neutral-600">
-            Explore our collection
-          </p>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-neutral-900">
-            Shop by Category
-          </h2>
+    <section id="category" data-reveal className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <div className="mb-8 flex items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight text-text md:text-3xl">Shop by Category</h2>
+          <p className="mt-1 text-sm text-text-muted">Explore our collection</p>
         </div>
+      </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {categories.map((category) => (
-            <article
-              key={category.title}
-              className="card group relative h-[420px] rounded-none overflow-hidden bg-base-200 shadow-none sm:h-[460px]"
-            >
-              <figure className="absolute inset-0">
-                <img
-                  src={category.image}
-                  alt={category.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </figure>
-
-              <div className="card-body absolute inset-x-0 bottom-0 z-10 items-start justify-end bg-white/95 px-6 py-5 text-left text-neutral-900 sm:px-8 sm:py-6">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-neutral-700">
-                  {category.eyebrow}
-                </p>
-                <h3 className="card-title text-3xl font-semibold text-neutral-900 sm:text-4xl">
-                  {category.title}
-                </h3>
-
-                <div className="card-actions mt-3 w-full justify-start">
-                  <a
-                    href={`/${category.title.toLowerCase()}`}
-                    className="btn rounded-none border-neutral-900 bg-neutral-900 px-7 text-sm text-white shadow-md hover:border-neutral-800 hover:bg-neutral-800"
-                  >
-                    Shop now
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 md:gap-6">
+        {categories.map((category) => (
+          <a
+            key={category.title}
+            href={category.href}
+            className="group overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-colors hover:border-text/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <div className="aspect-square overflow-hidden bg-surface-2">
+              <img
+                src={category.image}
+                alt={category.title}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-105"
+              />
+            </div>
+            <div className="flex items-center justify-between px-3 py-3">
+              <span className="text-sm font-medium text-text">{category.title}</span>
+              <ArrowRight className="h-4 w-4 text-text-muted transition-transform duration-300 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+            </div>
+          </a>
+        ))}
       </div>
     </section>
   );

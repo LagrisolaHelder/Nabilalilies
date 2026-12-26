@@ -1,4 +1,4 @@
-import { Quote, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 const reviews = [
   {
@@ -9,39 +9,45 @@ const reviews = [
     quote: 'Nabila created a beautiful, effortless atmosphere. Refined, romantic, and completely unforgettable.',
     name: 'Inês R.',
   },
+  {
+    quote: 'Arrived perfectly fresh and beautifully presented. It made the whole day feel special from the very first look.',
+    name: 'Sofia L.',
+  },
 ];
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="min-h-[50vh] bg-white px-6 py-16 text-[#1e1e1a] lg:px-12">
-      <div className="mx-auto flex min-h-[calc(50vh-8rem)] max-w-7xl flex-col justify-between">
-        <div className="flex items-center justify-between border-b border-[#1e1e1a]/15 pb-5">
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em]">Kind words</p>
-          <Quote aria-hidden="true" className="h-5 w-5 stroke-[1.25]" />
-        </div>
+    <section id="reviews" data-reveal className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <div className="mb-8">
+        <h2 className="text-2xl font-semibold tracking-tight text-text md:text-3xl">Kind Words</h2>
+        <p className="mt-1 text-sm text-text-muted">What our customers say</p>
+      </div>
 
-        <div className="grid gap-12 py-12 md:grid-cols-2 md:gap-16">
-          {reviews.map((review) => (
-            <article key={review.name} className="grid content-between gap-10">
-              <blockquote className="max-w-xl font-serif text-2xl leading-snug tracking-[-0.02em] sm:text-3xl">
-                “{review.quote}”
-              </blockquote>
-
-              <div className="flex items-end justify-between">
-                <p className="text-xs uppercase tracking-[0.22em]">{review.name}</p>
-                <div className="flex gap-1" aria-label="5 out of 5 stars">
-                  {[...Array(5)].map((_, index) => (
-                    <Star
-                      key={index}
-                      aria-hidden="true"
-                      className="h-3 w-3 fill-current stroke-current"
-                    />
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+      <div className="grid gap-6 md:grid-cols-3">
+        {reviews.map((review) => (
+          <article
+            key={review.name}
+            className="flex flex-col gap-4 rounded-lg border border-border bg-bg p-6 shadow-card"
+          >
+            <div className="flex gap-0.5" aria-label="Rated 5 out of 5 stars">
+              {[...Array(5)].map((_, index) => (
+                <Star key={index} className="h-4 w-4 fill-current text-accent" aria-hidden="true" />
+              ))}
+            </div>
+            <blockquote className="text-sm leading-relaxed text-text-muted">
+              “{review.quote}”
+            </blockquote>
+            <div className="mt-auto flex items-center gap-3 pt-2">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-2 text-sm font-semibold text-text">
+                {review.name
+                  .split(' ')
+                  .map((n) => n[0])
+                  .join('')}
+              </span>
+              <span className="text-sm font-semibold text-text">{review.name}</span>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

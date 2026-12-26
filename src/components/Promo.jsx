@@ -1,30 +1,12 @@
 export default function Promo() {
-	return (
-		<section
-			aria-label="Bundle offer"
-			style={{
-				alignItems: "center",
-				backgroundColor: "#f6eee8",
-				color: "#1f1f1f",
-				boxSizing: "border-box",
-				display: "flex",
-				height: "25vh",
-				justifyContent: "center",
-				padding: "1rem 2rem",
-				textAlign: "center",
-			}}
-		>
-			<div>
-				<p style={{ margin: "0 0 0.4rem", fontSize: "0.85rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" }}>
-					Bundle offer
-				</p>
-				<h2 style={{ margin: "0 0 0.8rem", fontSize: "clamp(1.25rem, 3vw, 2rem)", fontWeight: 700 }}>
-					Save 20% when you buy as a bundle
-				</h2>
-				<a href="#bundles" style={{ color: "inherit", fontWeight: 600 }}>
-					Shop bundles
-				</a>
-			</div>
-		</section>
-	);
+  return (
+    <section aria-label="Promotion" data-reveal className="bg-accent text-accent-fg">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-3 text-center text-sm">
+        <span>Save 20% when you buy as a bundle</span>
+        <code className="rounded border border-accent-fg/30 px-2 py-0.5 font-mono text-xs font-semibold tracking-wide">
+          LILY20
+        </code>
+      </div>
+    </section>
+  );
 }

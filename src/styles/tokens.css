@@ -1,0 +1,16 @@
+@theme {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7f7f8;
+  --color-border: #e5e7eb;
+  --color-text: #111113;
+  --color-text-muted: #6b7280;
+  --color-accent: #111113;
+  --color-accent-fg: #ffffff;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --font-sans: "Inter", system-ui, sans-serif;
+}

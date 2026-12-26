@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ImageOff } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Star } from 'lucide-react';
 import { supabase } from '../lib/supabase';
- 
 
 // Replace or reorder these IDs whenever you want to feature different items
 const BEST_SELLER_IDS = [
@@ -22,12 +21,11 @@ const formatGbp = (pence) =>
     currency: 'GBP',
   }).format((Number(pence) || 0) / 100);
 
-export function BestSelling({ onCheckout }) {
+export function BestSelling({ onCheckout, onSelect }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [busyKey, setBusyKey] = useState(null);
-  const trackRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -86,74 +84,26 @@ export function BestSelling({ onCheckout }) {
     }
   };
 
-  const scrollCards = (direction) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const card = track.querySelector('article');
-    const distance = card
-      ? card.getBoundingClientRect().width + 8
-      : track.clientWidth * 0.75;
-
-    track.scrollBy({ left: distance * direction, behavior: 'smooth' });
-  };
-
-  if (loading) return <p className="p-6">Loading best sellers...</p>;
-  if (error) return <p className="p-6 text-red-500">Could not load best sellers: {error}</p>;
+  if (loading) return <p className="p-6 text-text-muted">Loading best sellers...</p>;
+  if (error) return <p className="p-6 text-red-600">Could not load best sellers: {error}</p>;
   if (items.length === 0) return null;
 
   return (
-    <section
-      id="best-selling"
-      className="mx-auto flex h-[58dvh] min-h-[440px] w-full max-w-none flex-col overflow-hidden px-4 py-5 text-slate-950 sm:px-6 sm:py-6"
-      style={{ backgroundColor: '#f6f4ef', animation: 'bestSellingFadeIn 0.4s ease-out both' }}
-    >
-      <style>{`
-        @keyframes bestSellingFadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-      #best-selling, #best-selling * {
-        border-radius: 0 !important;
-      }
-      #best-selling .best-sellers-track {
-        scrollbar-width: none;
-      }
-      #best-selling .best-sellers-track::-webkit-scrollbar {
-        display: none;
-      }
-      `}</style>
-      <div className="mb-5 flex items-end justify-between gap-4 border-b border-slate-950/10 pb-4">
+    <section id="best-selling" data-reveal className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <div className="mb-8 flex items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-500">
-            Curated favourites
-          </p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Best Selling</h2>
+          <h2 className="text-2xl font-semibold tracking-tight text-text md:text-3xl">Best Selling</h2>
+          <p className="mt-1 text-sm text-text-muted">Our most-loved lily pieces</p>
         </div>
-        <div className="flex shrink-0 gap-2" aria-label="Slider controls">
-          <button
-            type="button"
-            onClick={() => scrollCards(-1)}
-            className="flex h-10 w-10 items-center justify-center border border-slate-950/15 bg-white text-slate-950 transition-all hover:border-slate-950 hover:bg-slate-950 hover:text-white active:scale-95"
-            aria-label="Previous products"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollCards(1)}
-            className="flex h-10 w-10 items-center justify-center border border-slate-950/15 bg-white text-slate-950 transition-all hover:border-slate-950 hover:bg-slate-950 hover:text-white active:scale-95"
-            aria-label="Next products"
-          >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        <a
+          href="/shop"
+          className="text-sm font-medium text-text underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          View all
+        </a>
       </div>
 
-      <div
-        ref={trackRef}
-        className="best-sellers-track -mx-4 flex min-h-0 flex-1 snap-x snap-mandatory flex-nowrap gap-2 overflow-x-auto overscroll-x-contain px-4 pb-2 scroll-smooth sm:mx-0 sm:gap-4 sm:px-0"
-        dir="ltr"
-      >
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
         {items.map((item) => {
           const isBusy = busyKey === item.id;
           const imageUrl = typeof item.image_url === 'string'
@@ -164,41 +114,56 @@ export function BestSelling({ onCheckout }) {
           return (
             <article
               key={item.id}
-              dir="ltr"
-              className="card card-compact h-full w-[72%] min-w-[72%] shrink-0 snap-start overflow-hidden border border-slate-950/15 bg-white text-slate-950 shadow-sm sm:w-[30%] sm:min-w-[30%] lg:w-[22%] lg:min-w-[22%]"
+              role="button"
+              tabIndex={0}
+              onClick={() => onSelect?.(item)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  onSelect?.(item);
+                }
+              }}
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-colors hover:border-text/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <figure className="h-[62%] min-h-0 w-full shrink-0 overflow-hidden bg-slate-100 px-3 pt-3">
+              <div className="aspect-square overflow-hidden bg-surface-2">
                 {imageUrl ? (
                   <img
                     src={imageUrl}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
-                    className="block h-full w-full rounded-xl object-contain"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-105"
                     onError={(event) => {
                       event.currentTarget.hidden = true;
                     }}
                   />
                 ) : (
-                  <ImageOff className="h-8 w-8 text-base-content/30" aria-hidden="true" />
+                  <div className="flex h-full w-full items-center justify-center text-xs text-text-muted">
+                    No image
+                  </div>
                 )}
-              </figure>
-              <div className="card-body items-center text-center flex min-h-0 flex-1 flex-col gap-1 px-3 py-2">
-                <h3
-                  className="card-title line-clamp-2 min-h-[2.4em] w-full text-xs font-medium leading-tight"
-                >
+              </div>
+              <div className="flex flex-1 flex-col gap-1.5 p-3">
+                <h3 className="line-clamp-2 text-sm font-medium leading-snug text-text">
                   {item.title}
                 </h3>
-                <p className="text-sm font-semibold">{formatGbp(item.price_pence)}</p>
-
-                <div className="card-actions mt-auto w-full">
+                <div className="flex items-center gap-0.5" aria-label="Rated 5 out of 5 stars">
+                  {[...Array(5)].map((_, index) => (
+                    <Star key={index} className="h-3 w-3 fill-current text-accent" aria-hidden="true" />
+                  ))}
+                </div>
+                <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+                  <span className="text-sm font-semibold text-text">{formatGbp(item.price_pence)}</span>
                   <button
                     type="button"
                     disabled={isBusy}
-                    onClick={() => handleSingleBuy(item)}
-                    className="btn btn-neutral btn-sm h-8 min-h-8 w-full"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleSingleBuy(item);
+                    }}
+                    className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-accent-fg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
                   >
-                    {isBusy ? 'Redirecting...' : 'Buy Now'}
+                    {isBusy ? 'Adding...' : 'Buy Now'}
                   </button>
                 </div>
               </div>

@@ -1,51 +1,76 @@
-import React from "react";
+import { Camera, MessageCircle, Send } from 'lucide-react';
+
+const currentYear = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Shop',
+    links: ['Bouquets', 'Accessories', 'Hair Clips', 'Keychains', 'Bundles'],
+  },
+  {
+    title: 'Support',
+    links: ['Contact', 'Shipping', 'Returns', 'FAQ'],
+  },
+  {
+    title: 'Legal',
+    links: ['Privacy Policy', 'Terms of Service', 'Cookies'],
+  },
+];
+
+const socials = [
+  { label: 'Instagram', icon: Camera },
+  { label: 'Twitter', icon: Send },
+  { label: 'Facebook', icon: MessageCircle },
+];
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <style>{`
-        .site-footer {
-          background: #fff;
-          color: #111;
-          font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-          font-size: 11px;
-          letter-spacing: 0.02em;
-          padding: 0 32px;
-        }
-        .footer-inner {
-          max-width: 1280px;
-          min-height: 96px;
-          margin: 0 auto;
-          border-top: 1px solid #dedede;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-        .footer-brand,
-        .footer-meta {
-          margin: 0;
-        }
-        .footer-brand {
-          font-weight: 500;
-        }
-        .footer-meta {
-          color: #777;
-        }
-        @media (max-width: 600px) {
-          .site-footer { padding: 0 20px; }
-          .footer-inner {
-            min-height: 88px;
-            align-items: flex-start;
-            flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-          }
-        }
-      `}</style>
+    <footer data-reveal className="border-t border-border bg-bg">
+      <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+        <div className="grid gap-10 md:grid-cols-4">
+          <div>
+            <p className="text-base font-semibold text-text">Nabila Lilies</p>
+            <p className="mt-3 max-w-xs text-sm text-text-muted">
+              Lilies for every moment. Fresh, hand-picked and crafted with care.
+            </p>
+          </div>
 
-      <div className="footer-inner">
-        <p className="footer-brand">Nabila Lilies</p>
-        <p className="footer-meta">© {new Date().getFullYear()}</p>
+          {columns.map((column) => (
+            <div key={column.title}>
+              <h3 className="text-sm font-semibold text-text">{column.title}</h3>
+              <ul className="mt-3 space-y-2">
+                {column.links.map((link) => (
+                  <li key={link}>
+                    <a
+                      href="#"
+                      className="text-sm text-text-muted transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 sm:flex-row">
+          <p className="text-sm text-text-muted">
+            © {currentYear} Nabila Lilies. All rights reserved.
+          </p>
+          <div className="flex items-center gap-4">
+            {socials.map(({ label, icon: Icon }) => (
+              <a
+                key={label}
+                href="#"
+                aria-label={label}
+                className="text-text-muted transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
     </footer>
   );

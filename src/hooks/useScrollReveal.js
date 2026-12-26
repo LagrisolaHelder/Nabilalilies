@@ -2,32 +2,54 @@ import { useEffect } from 'react';
 
 /**
  * Reveals every `[data-reveal]` element as it scrolls into view.
- * Re-runs when `dep` changes so re-mounted sections (e.g. returning
- * from the product detail view) are observed again.
+ * Also observes elements that mount later (e.g. sections rendered after an
+ * async fetch) via a MutationObserver, so late-mounted sections don't get
+ * stuck invisible at `opacity: 0`.
  */
 export function useScrollReveal(dep) {
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll('[data-reveal]'));
+    const noIntersectionObserver = !('IntersectionObserver' in window);
 
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
+    const observer = noIntersectionObserver
+      ? null
+      : new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+        );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+    const reveal = (el) => {
+      if (observer) {
+        observer.observe(el);
+      } else {
+        el.classList.add('is-visible');
+      }
+    };
+
+    document
+      .querySelectorAll('[data-reveal]:not(.is-visible)')
+      .forEach(reveal);
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          if (node.matches('[data-reveal]')) reveal(node);
+          node.querySelectorAll('[data-reveal]').forEach(reveal);
         });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
-    );
+      });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
-    elements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
+    return () => {
+      observer?.disconnect();
+      mutationObserver.disconnect();
+    };
   }, [dep]);
 }
